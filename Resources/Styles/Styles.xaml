@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Style TargetType="ContentPage">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#F6F5EF, Dark=#171F1C}"/>
+    </Style>
+    <Style TargetType="Label">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#24372F, Dark=#F1F4ED}"/>
+        <Setter Property="FontSize" Value="15"/>
+    </Style>
+    <Style TargetType="Label" x:Key="Heading">
+        <Setter Property="FontSize" Value="30"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#244D41, Dark=#B8DEC8}"/>
+    </Style>
+    <Style TargetType="Label" x:Key="Subheading">
+        <Setter Property="FontSize" Value="19"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#244D41, Dark=#B8DEC8}"/>
+    </Style>
+    <Style TargetType="Label" x:Key="Muted">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#52665A, Dark=#AFBFB5}"/>
+        <Setter Property="FontSize" Value="14"/>
+    </Style>
+    <Style TargetType="Border" x:Key="Card">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=White, Dark=#26342E}"/>
+        <Setter Property="Stroke" Value="{AppThemeBinding Light=#DDE3D9, Dark=#43534A}"/>
+        <Setter Property="StrokeShape" Value="RoundRectangle 14"/>
+        <Setter Property="Padding" Value="16"/>
+    </Style>
+    <Style TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#244D41, Dark=#B8DEC8}"/>
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=White, Dark=#18352A}"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="MinimumHeightRequest" Value="44"/>
+        <Setter Property="Padding" Value="14,8"/>
+    </Style>
+    <Style TargetType="ProgressBar">
+        <Setter Property="ProgressColor" Value="{AppThemeBinding Light=#3D8061, Dark=#B8DEC8}"/>
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#DDE3D9, Dark=#43534A}"/>
+    </Style>
+    <Style TargetType="Shell">
+        <Setter Property="Shell.BackgroundColor" Value="{AppThemeBinding Light=#244D41, Dark=#202E27}"/>
+        <Setter Property="Shell.ForegroundColor" Value="White"/>
+        <Setter Property="Shell.TitleColor" Value="White"/>
+        <Setter Property="Shell.TabBarBackgroundColor" Value="{AppThemeBinding Light=#244D41, Dark=#202E27}"/>
+        <Setter Property="Shell.TabBarTitleColor" Value="#F8F3DE"/>
+        <Setter Property="Shell.TabBarUnselectedColor" Value="#B4C7BC"/>
+    </Style>
+</ResourceDictionary>
