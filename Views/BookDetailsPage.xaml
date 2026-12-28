@@ -21,6 +21,13 @@
 
 						<Label Text="{Binding AuthorText}"/>
 
+						<Label Text="{Binding YearText,
+							StringFormat='First published: {0}'}"/>
+
+						<Label Text="{Binding YearText,
+							StringFormat='Editions: {0}'}"
+							   Style="{StaticResource Muted}"/>
+
 					</VerticalStackLayout>
 				</Grid>
 			</Border>
