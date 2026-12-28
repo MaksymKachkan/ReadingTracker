@@ -1,0 +1,9 @@
+namespace ReadingTracker.Views;
+
+public partial class BookDetailsPage : ContentPage
+{
+    public BookDetailsPage()
+    {
+        InitializeComponent();
+    }
+}
