@@ -6,7 +6,10 @@
 
 	<ScrollView>
 		<VerticalStackLayout Padding="20" Spacing="16">
-			<Label Text="Book details"/>
+			<Label Text="{Binding DisplayTitle}"
+					Style="{StaticResource Heading}"/>
+
+			<Label Text="{Binding AuthorText}"/>
 		</VerticalStackLayout>
 	</ScrollView>
 
