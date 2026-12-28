@@ -21,4 +21,28 @@ public static class SettingsService
                 _ => AppTheme.Unspecified
             };
     }
+    public static readonly string[] Sorts =
+    ["Recently added", "Title A–Z", "Author A–Z", "Highest rating"];
+
+    public static readonly string[] CoverSizes =
+        ["Small", "Medium", "Large"];
+
+    public static string Sort
+    {
+        get => Preferences.Default.Get("sort", "Recently added");
+        set => Preferences.Default.Set("sort", value);
+    }
+
+    public static string CoverSize
+    {
+        get => Preferences.Default.Get("cover_size", "Medium");
+        set => Preferences.Default.Set("cover_size", value);
+    }
+
+    public static int CoverWidth => CoverSize switch
+    {
+        "Small" => 100,
+        "Large" => 52,
+        _ => 76
+    };
 }
