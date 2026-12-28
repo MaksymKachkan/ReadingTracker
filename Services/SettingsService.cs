@@ -45,4 +45,10 @@ public static class SettingsService
         "Large" => 52,
         _ => 76
     };
+
+    public static int Goal
+    {
+        get => Preferences.Default.Get($"goal_{DateTime.Now.Year}", 12);
+        set => Preferences.Default.Set($"goal_{DateTime.Now.Year}", value);
+    }
 }
