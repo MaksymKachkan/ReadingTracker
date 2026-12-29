@@ -24,7 +24,8 @@
             <Entry x:Name="Query"
                    Placeholder="Search by title"
                    ReturnType="Search"
-                   MaxLength="200"/>
+                   Completed="SearchClicked"
+                   MaxLength="200"/>    
 
             <Button x:Name="SearchButton"
                     Grid.Column="1"
@@ -45,12 +46,41 @@
         </Grid>
 
         <CollectionView x:Name="Results"
-                        Grid.Row="3"
-                        SelectionMode="None">
+                Grid.Row="3"
+                SelectionMode="None">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical"
+                           ItemSpacing="10"/>
+            </CollectionView.ItemsLayout>
 
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Label Text="{Binding DisplayTitle}"/>
+
+                    <Border Style="{StaticResource Card}">
+
+                        <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="14">
+
+                            <views:BookCover
+                        CoverUrl="{Binding CoverUrl}"/>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                         Spacing="5">
+
+                                <Label Text="{Binding DisplayTitle}"
+                               Style="{StaticResource Subheading}"/>
+
+                                <Label Text="{Binding AuthorText}"/>
+
+                                <Label Text="{Binding YearText}"
+                               Style="{StaticResource Muted}"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Border>
+
                 </DataTemplate>
             </CollectionView.ItemTemplate>
 
