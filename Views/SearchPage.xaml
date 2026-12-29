@@ -1,3 +1,58 @@
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="ReadingTracker.Views.SearchPage" Title="Search">
-    <VerticalStackLayout Padding="24"><Label Text="Reading Tracker" Style="{StaticResource Heading}"/></VerticalStackLayout>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:ReadingTracker.Views"
+    x:Class="ReadingTracker.Views.SearchPage"
+    Title="Search">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,Auto,*"
+          RowSpacing="14">
+
+        <VerticalStackLayout Spacing="4">
+            <Label Text="Discover books"
+                   Style="{StaticResource Heading}"/>
+
+            <Label Text="Find your next read in Open Library."
+                   Style="{StaticResource Muted}"/>
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="10">
+
+            <Entry x:Name="Query"
+                   Placeholder="Search by title"
+                   ReturnType="Search"
+                   MaxLength="200"/>
+
+            <Button x:Name="SearchButton"
+                    Grid.Column="1"
+                    Text="Search"/>
+        </Grid>
+
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,Auto">
+
+            <Label x:Name="Message"
+                   Text="Enter a book title to begin."
+                   Style="{StaticResource Muted}"/>
+
+            <ActivityIndicator x:Name="Loading"
+                               Grid.Column="1"
+                               IsVisible="False"/>
+        </Grid>
+
+        <CollectionView x:Name="Results"
+                        Grid.Row="3"
+                        SelectionMode="None">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Label Text="{Binding DisplayTitle}"/>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+    </Grid>
 </ContentPage>
