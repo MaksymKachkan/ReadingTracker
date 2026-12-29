@@ -5,6 +5,7 @@ namespace ReadingTracker.Views;
 
 public partial class SearchPage : ContentPage
 {
+    private bool _searching;
     private static readonly OpenLibraryService Api = new(
         new HttpClient
         {
@@ -18,12 +19,21 @@ public partial class SearchPage : ContentPage
 
     private async void SearchClicked(object sender, EventArgs e)
     {
+        if (_searching)
+            return;
         if (string.IsNullOrWhiteSpace(Query.Text))
         {
             Message.Text = "Please enter a title.";
             return;
         }
+        _searching = true;
 
+        SearchButton.IsEnabled = false;
+
+        Loading.IsRunning = true;
+        Loading.IsVisible = true;
+
+        Message.Text = "Searching...";
         try
         {
             var (books, cached) =
@@ -46,6 +56,14 @@ public partial class SearchPage : ContentPage
         catch (Exception ex)
         {
             Message.Text = $"Search failed: {ex.Message}";
+        }
+        finally
+        {
+            Loading.IsRunning = false;
+            Loading.IsVisible = false;
+
+            SearchButton.IsEnabled = true;
+            _searching = false;
         }
     }
 
