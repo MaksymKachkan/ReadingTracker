@@ -28,7 +28,8 @@
 
             <Button x:Name="SearchButton"
                     Grid.Column="1"
-                    Text="Search"/>
+                    Text="Search"
+                    Clicked="SearchClicked"/>
         </Grid>
 
         <Grid Grid.Row="2"
