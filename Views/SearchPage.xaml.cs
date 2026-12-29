@@ -30,7 +30,18 @@ public partial class SearchPage : ContentPage
                 await Api.SearchAsync(Query.Text);
 
             Results.ItemsSource = books;
-            Message.Text = $"{books.Count} results";
+            if (books.Count == 0)
+            {
+                Message.Text = "No matching books found.";
+            }
+            else if (cached)
+            {
+                Message.Text = $"{books.Count} results - Saved search";
+            }
+            else
+            {
+                Message.Text = $"{books.Count} results - Open Library";
+            }
         }
         catch (Exception ex)
         {
