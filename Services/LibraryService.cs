@@ -8,12 +8,30 @@ public sealed class LibraryService(string path)
     private readonly Channel<bool> _fileAccess =
         Channel.CreateBounded<bool>(1);
 
-    private Task<List<LibraryBook>> ReadAsync()
+    private async Task<List<LibraryBook>> ReadAsync()
     {
-        return JsonStorage.ReadAsync(
+        var books = await JsonStorage.ReadAsync(
             path,
             new List<LibraryBook>()
         );
+
+        bool changed = false;
+
+        foreach (var book in books)
+        {
+            if (book.Id == Guid.Empty)
+            {
+                book.Id = Guid.NewGuid();
+                changed = true;
+            }
+        }
+
+        if (changed)
+        {
+            await JsonStorage.WriteAsync(path, books);
+        }
+
+        return books;
     }
     public async Task<List<LibraryBook>> GetBooksAsync()
     {
@@ -44,6 +62,7 @@ public sealed class LibraryService(string path)
 
             var record = new LibraryBook
             {
+                Id = Guid.NewGuid(),
                 Book = book,
                 Status = ReadingStatus.WantToRead,
                 CurrentPage = 0,
