@@ -30,6 +30,12 @@ public sealed class LibraryService(string path)
     }
     public async Task<LibraryBook> SaveAsync(Book book)
     {
+        if (book == null || string.IsNullOrWhiteSpace(book.Key))
+        {
+            throw new ArgumentException(
+                "Book must have a valid Open Library key."
+            );
+        }
         await _fileAccess.Writer.WriteAsync(true);
 
         try
