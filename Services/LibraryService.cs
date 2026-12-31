@@ -28,6 +28,33 @@ public sealed class LibraryService(string path)
             _fileAccess.Reader.TryRead(out _);
         }
     }
+    public async Task<LibraryBook> SaveAsync(Book book)
+    {
+        await _fileAccess.Writer.WriteAsync(true);
+
+        try
+        {
+            var books = await ReadAsync();
+
+            var record = new LibraryBook
+            {
+                Book = book,
+                Status = ReadingStatus.WantToRead,
+                CurrentPage = 0,
+                AddedOn = DateTime.Now
+            };
+
+            books.Add(record);
+
+            await JsonStorage.WriteAsync(path, books);
+
+            return record;
+        }
+        finally
+        {
+            _fileAccess.Reader.TryRead(out _);
+        }
+    }
     public static IEnumerable<LibraryBook> Filter(
     IEnumerable<LibraryBook> books,
     string? query,
