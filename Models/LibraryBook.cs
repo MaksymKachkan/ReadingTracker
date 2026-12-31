@@ -5,6 +5,7 @@ public enum ReadingStatus { WantToRead, CurrentlyReading, Completed }
 
 public sealed class LibraryBook
 {
+    public Guid Id { get; set; }
     public Book Book { get; set; } = new();
     public ReadingStatus Status { get; set; } = ReadingStatus.WantToRead;
     public int CurrentPage { get; set; }
