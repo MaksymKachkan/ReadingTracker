@@ -53,6 +53,22 @@ public sealed class LibraryService(string path)
                     StringComparison.OrdinalIgnoreCase));
         }
 
-        return books;
+        return sort switch
+        {
+            "Title A–Z" =>
+                books.OrderBy(b => b.Book.DisplayTitle,
+                    StringComparer.CurrentCultureIgnoreCase),
+
+            "Author A–Z" =>
+                books.OrderBy(b => b.Book.AuthorText,
+                    StringComparer.CurrentCultureIgnoreCase),
+
+            "Highest rating" =>
+                books.OrderByDescending(b => b.Rating ?? 0)
+                     .ThenBy(b => b.Book.DisplayTitle),
+
+            _ => books.OrderByDescending(b => b.AddedOn)
+        };
     }
+
 }
