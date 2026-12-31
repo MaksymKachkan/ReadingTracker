@@ -80,6 +80,32 @@ public sealed class LibraryService(string path)
             _fileAccess.Reader.TryRead(out _);
         }
     }
+    public async Task<bool> RemoveAsync(Guid id)
+    {
+        await _fileAccess.Writer.WriteAsync(true);
+
+        try
+        {
+            var books = await ReadAsync();
+
+            var book = books.FirstOrDefault(b => b.Id == id);
+
+            if (book == null)
+            {
+                return false;
+            }
+
+            books.Remove(book);
+
+            await JsonStorage.WriteAsync(path, books);
+
+            return true;
+        }
+        finally
+        {
+            _fileAccess.Reader.TryRead(out _);
+        }
+    }
     public static IEnumerable<LibraryBook> Filter(
     IEnumerable<LibraryBook> books,
     string? query,
