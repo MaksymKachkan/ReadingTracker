@@ -28,4 +28,31 @@ public sealed class LibraryService(string path)
             _fileAccess.Reader.TryRead(out _);
         }
     }
+    public static IEnumerable<LibraryBook> Filter(
+    IEnumerable<LibraryBook> books,
+    string? query,
+    ReadingStatus? status,
+    string sort)
+    {
+        if (status.HasValue)
+        {
+            books = books.Where(b => b.Status == status.Value);
+        }
+
+        if (!string.IsNullOrWhiteSpace(query))
+        {
+            query = query.Trim();
+
+            books = books.Where(b =>
+                b.Book.DisplayTitle.Contains(
+                    query,
+                    StringComparison.OrdinalIgnoreCase)
+                ||
+                b.Book.AuthorText.Contains(
+                    query,
+                    StringComparison.OrdinalIgnoreCase));
+        }
+
+        return books;
+    }
 }
