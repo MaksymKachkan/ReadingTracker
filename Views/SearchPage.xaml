@@ -34,10 +34,13 @@
                                 <Label Text="{Binding AuthorText}"/>
                                 <Label Text="{Binding YearText}" Style="{StaticResource Muted}"/>
                             </VerticalStackLayout>
-                            <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="*,*" ColumnSpacing="8">
-                                <Button Text="View details" Style="{StaticResource SecondaryButton}"
-                                        Clicked="DetailsClicked" CommandParameter="{Binding .}"/>
-                                <Button Grid.Column="1" Text="Add to library" Clicked="AddClicked"/>
+                            <Grid Grid.Row="1" Grid.ColumnSpan="2"
+                                  ColumnDefinitions="*,*" ColumnSpacing="8">
+                                <Button Text="View details"
+                                        Clicked="DetailsClicked"
+                                        CommandParameter="{Binding .}"/>
+                                <Button Grid.Column="1" Text="Add to library"
+                                        Clicked="AddClicked"/>
                             </Grid>
                         </Grid>
                     </Border>

@@ -88,7 +88,6 @@ public partial class SearchPage : ContentPage
             );
         }
     }
-
     private void ResultSortChanged(object? sender, EventArgs e) => ShowResults();
 
     private void ShowResults()
@@ -101,15 +100,6 @@ public partial class SearchPage : ContentPage
             3 => _results.OrderByDescending(b => b.FirstPublishYear).ToList(),
             _ => _results
         };
-    }
-    private async void DetailsClicked(object? sender, EventArgs e)
-    {
-        if (sender is Button { CommandParameter: Book book })
-        {
-            await Navigation.PushAsync(
-                new BookDetailsPage(book)
-            );
-        }
     }
     public SearchPage()
     {
