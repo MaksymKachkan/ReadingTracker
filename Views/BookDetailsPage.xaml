@@ -31,6 +31,8 @@
                     </VerticalStackLayout>
 				</Grid>
 			</Border>
+            <Button Text="Add to library"
+					Clicked="AddClicked"/>
 		</VerticalStackLayout>
 	</ScrollView>
 
