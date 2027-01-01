@@ -18,7 +18,7 @@ public partial class SearchPage : ContentPage
         )
     );
 
-    private async void SearchClicked(object sender, EventArgs e)
+    private async void SearchClicked(object? sender, EventArgs e)
     {
         if (_searching)
             return;
@@ -31,6 +31,7 @@ public partial class SearchPage : ContentPage
 
         SearchButton.IsEnabled = false;
 
+        ResultSort.IsVisible = false;
         Loading.IsRunning = true;
         Loading.IsVisible = true;
 
@@ -41,7 +42,7 @@ public partial class SearchPage : ContentPage
                 await Api.SearchAsync(Query.Text);
 
             _results = books;
-            Results.ItemsSource = books;
+            ShowResults();
             if (books.Count == 0)
             {
                 Message.Text = "No matching books found.";
@@ -57,6 +58,8 @@ public partial class SearchPage : ContentPage
         }
         catch (Exception ex)
         {
+            _results = new();
+            ShowResults();
             Message.Text = $"Search failed: {ex.Message}";
         }
         finally
@@ -64,12 +67,19 @@ public partial class SearchPage : ContentPage
             Loading.IsRunning = false;
             Loading.IsVisible = false;
 
+            ResultSort.IsVisible = _results.Count > 1;
             SearchButton.IsEnabled = true;
             _searching = false;
         }
     }
 
-    private async void DetailsClicked(object sender, EventArgs e)
+    private async void AddClicked(object? sender, EventArgs e)
+    {
+        if (sender is Button button && button.BindingContext is Book book)
+            await BookActions.AddAsync(this, button, book);
+    }
+
+    private async void DetailsClicked(object? sender, EventArgs e)
     {
         if (sender is Button { CommandParameter: Book book })
         {
@@ -79,15 +89,24 @@ public partial class SearchPage : ContentPage
         }
     }
 
-    protected override void OnAppearing()
-    {
-        base.OnAppearing();
+    private void ResultSortChanged(object? sender, EventArgs e) => ShowResults();
 
-        Results.ItemsSource = null;
-        Results.ItemsSource = _results;
+    private void ShowResults()
+    {
+        // Sort a copy locally, leaving Open Library relevance and cached results intact.
+        Results.ItemsSource = ResultSort.SelectedIndex switch
+        {
+            1 => _results.OrderBy(b => b.DisplayTitle, StringComparer.CurrentCultureIgnoreCase).ToList(),
+            2 => _results.OrderBy(b => b.AuthorText, StringComparer.CurrentCultureIgnoreCase).ToList(),
+            3 => _results.OrderByDescending(b => b.FirstPublishYear).ToList(),
+            _ => _results
+        };
     }
+
     public SearchPage()
     {
         InitializeComponent();
+        ResultSort.ItemsSource = new[] { "Relevance", "Title A–Z", "Author A–Z", "Newest first" };
+        ResultSort.SelectedIndex = 0;
     }
 }
