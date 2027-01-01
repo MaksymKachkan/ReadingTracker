@@ -102,7 +102,15 @@ public partial class SearchPage : ContentPage
             _ => _results
         };
     }
-
+    private async void DetailsClicked(object? sender, EventArgs e)
+    {
+        if (sender is Button { CommandParameter: Book book })
+        {
+            await Navigation.PushAsync(
+                new BookDetailsPage(book)
+            );
+        }
+    }
     public SearchPage()
     {
         InitializeComponent();
