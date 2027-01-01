@@ -6,6 +6,7 @@ namespace ReadingTracker.Views;
 public partial class SearchPage : ContentPage
 {
     private bool _searching;
+    private List<Book> _results = new();
     private static readonly OpenLibraryService Api = new(
         new HttpClient
         {
@@ -39,6 +40,7 @@ public partial class SearchPage : ContentPage
             var (books, cached) =
                 await Api.SearchAsync(Query.Text);
 
+            _results = books;
             Results.ItemsSource = books;
             if (books.Count == 0)
             {
@@ -67,6 +69,23 @@ public partial class SearchPage : ContentPage
         }
     }
 
+    private async void DetailsClicked(object sender, EventArgs e)
+    {
+        if (sender is Button { CommandParameter: Book book })
+        {
+            await Navigation.PushAsync(
+                new BookDetailsPage(book)
+            );
+        }
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        Results.ItemsSource = null;
+        Results.ItemsSource = _results;
+    }
     public SearchPage()
     {
         InitializeComponent();

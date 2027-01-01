@@ -75,6 +75,11 @@
 
                                 <Label Text="{Binding YearText}"
                                Style="{StaticResource Muted}"/>
+                                
+                                <Button Text="View details"
+                                Clicked="DetailsClicked"
+                                CommandParameter="{Binding .}"
+                                HorizontalOptions="Start"/>
 
                             </VerticalStackLayout>
 
